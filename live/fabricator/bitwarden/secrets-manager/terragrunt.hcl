@@ -8,6 +8,22 @@ include "provider" {
 
 terraform {
   source = "${get_repo_root()}/modules/bitwarden/secrets-manager"
+
+  # Bitwarden rate-limits the API (429 "Slow down!"). Terraform's default of 10
+  # concurrent operations trips it with this many secrets, so go one at a time.
+  extra_arguments "bitwarden_rate_limit" {
+    commands  = ["plan", "apply", "destroy", "refresh"]
+    arguments = ["-parallelism=1"]
+  }
+}
+
+# If a 429 still gets through, re-run: secrets already created are in state.
+errors {
+  retry "bitwarden_rate_limit" {
+    retryable_errors   = ["(?s).*429 Too Many Requests.*", "(?s).*Slow down!.*"]
+    max_attempts       = 5
+    sleep_interval_sec = 10
+  }
 }
 
 dependency "tunnel" {
