@@ -18,6 +18,9 @@ dependency "tunnel" {
     token = "mock-token"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
+  # The tunnel's state can exist without every output (e.g. `token` added after its
+  # last apply). Fill missing outputs from the mocks during plan instead of failing.
+  mock_outputs_merge_strategy_with_state = "shallow"
 }
 
 locals {
