@@ -1,6 +1,6 @@
 # Non-secret, environment-wide settings, read by root.hcl and each unit.
 locals {
-  environment = "fabricator"
+  environment = "homelab"
 
   cloudflare_account_id = "95f2a925f8d543b0a0ea5ebfff502294"
   cloudflare_zone_id    = "7b086f47c4cd61f429c4d30a05095387"
