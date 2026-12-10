@@ -17,6 +17,15 @@ terraform {
   }
 }
 
+# If a 429 still gets through, re-run: secrets already created are in state.
+errors {
+  retry "bitwarden_rate_limit" {
+    retryable_errors   = ["(?s).*429 Too Many Requests.*", "(?s).*Slow down!.*"]
+    max_attempts       = 5
+    sleep_interval_sec = 10
+  }
+}
+
 dependency "tunnel" {
   config_path = "../../cloudflare/tunnel"
 
@@ -37,6 +46,9 @@ locals {
 inputs = {
   # Secrets go here unless they set `project`.
   default_project = local.env.bitwarden_default_project
+
+  # Pause after each secret is created, to stay under Bitwarden's rate limit.
+  create_delay_seconds = 3
 
   # Consumed by cloudflared on fabricator: `cloudflared tunnel run --token <value>`.
   secrets = {

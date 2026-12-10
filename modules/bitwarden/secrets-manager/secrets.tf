@@ -5,6 +5,12 @@ resource "bitwarden-secrets_secret" "static" {
   key        = each.key
   value      = var.secrets[each.key].value
   note       = var.secrets[each.key].note
+
+  # Bitwarden rate-limits the API (429). With -parallelism=1 this pause runs before the
+  # next secret is created. Provisioners run on create only, not on update or plan.
+  provisioner "local-exec" {
+    command = "sleep ${var.create_delay_seconds}"
+  }
 }
 
 # No `value` given, so the provider generates one.
@@ -17,4 +23,10 @@ resource "bitwarden-secrets_secret" "generated" {
   length          = each.value.length
   special         = each.value.special
   avoid_ambiguous = each.value.avoid_ambiguous
+
+  # Bitwarden rate-limits the API (429). With -parallelism=1 this pause runs before the
+  # next secret is created. Provisioners run on create only, not on update or plan.
+  provisioner "local-exec" {
+    command = "sleep ${var.create_delay_seconds}"
+  }
 }

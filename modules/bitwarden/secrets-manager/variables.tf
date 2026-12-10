@@ -38,3 +38,17 @@ variable "read_secrets" {
   type        = set(string)
   default     = []
 }
+
+variable "create_delay_seconds" {
+  description = <<-EOT
+    Seconds to wait after creating each secret, to stay under Bitwarden's API rate limit.
+    Only spaces creations out when Terraform runs with -parallelism=1.
+  EOT
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.create_delay_seconds >= 0
+    error_message = "create_delay_seconds must be zero or more."
+  }
+}
