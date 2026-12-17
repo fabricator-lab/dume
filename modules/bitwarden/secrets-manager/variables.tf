@@ -30,6 +30,20 @@ variable "generated_secrets" {
   default = {}
 }
 
+variable "placeholder_secrets" {
+  description = <<-EOT
+    Secrets whose real values are entered by hand in Bitwarden after creation: key ->
+    note/project/placeholder. Each is created with `placeholder` as its value, and Terraform
+    then ignores value changes, so whatever is entered later is never overwritten.
+  EOT
+  type = map(object({
+    placeholder = optional(string, "TBD")
+    note        = optional(string, "")
+    project     = optional(string)
+  }))
+  default = {}
+}
+
 variable "read_secrets" {
   description = <<-EOT
     Names (keys) of existing secrets, created outside Terraform, to read and expose through

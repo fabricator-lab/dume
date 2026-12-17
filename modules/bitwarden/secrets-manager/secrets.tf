@@ -30,3 +30,24 @@ resource "bitwarden-secrets_secret" "generated" {
     command = "sleep ${var.create_delay_seconds}"
   }
 }
+
+# Created with a placeholder value; the real value is entered by hand in Bitwarden.
+resource "bitwarden-secrets_secret" "placeholder" {
+  for_each = var.placeholder_secrets
+
+  project_id = local.project_ids[local.placeholder_secret_projects[each.key]]
+  key        = each.key
+  value      = each.value.placeholder
+  note       = each.value.note
+
+  lifecycle {
+    # Keep the value entered in Bitwarden instead of resetting it to the placeholder.
+    ignore_changes = [value]
+  }
+
+  # Bitwarden rate-limits the API (429). With -parallelism=1 this pause runs before the
+  # next secret is created. Provisioners run on create only, not on update or plan.
+  provisioner "local-exec" {
+    command = "sleep ${var.create_delay_seconds}"
+  }
+}

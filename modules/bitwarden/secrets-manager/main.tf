@@ -11,10 +11,14 @@ locals {
   generated_secret_projects = {
     for k, v in var.generated_secrets : k => coalesce(v.project, var.default_project)
   }
+  placeholder_secret_projects = {
+    for k, v in var.placeholder_secrets : k => coalesce(v.project, var.default_project)
+  }
 
   required_projects = toset(concat(
     values(local.static_secret_projects),
     values(local.generated_secret_projects),
+    values(local.placeholder_secret_projects),
   ))
 
   # The provider returns null (not []) when the machine account can see no projects.
