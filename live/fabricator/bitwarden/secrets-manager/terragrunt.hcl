@@ -60,14 +60,8 @@ inputs = {
 
   generated_secrets = {
     "/ai/jarvis/jarvis-keys-secret/API_KEY"                                              = { length = 48, note = "Jarvis API key used by clients to authenticate to the Jarvis service." }
-    "/ai/litellm/litellm-credentials-secret/GEMINI_API_KEY"                              = { length = 48, note = "Google Gemini API key used by LiteLLM as an upstream provider." }
-    "/ai/litellm/litellm-masterkey-secret/DEEPSEEK_API_KEY"                              = { length = 48, note = "DeepSeek API key used by LiteLLM as an upstream provider." }
     "/ai/litellm/litellm-masterkey-secret/MASTER_KEY"                                    = { length = 48, note = "LiteLLM proxy master key (admin key for the proxy and virtual-key management)." }
-    "/ai/litellm/litellm-masterkey-secret/OPENROUTER_API_KEY"                            = { length = 48, note = "OpenRouter API key used by LiteLLM as an upstream provider." }
-    "/ai/litellm/litellm-postgresql-secret/endpoint"                                     = { length = 48, note = "PostgreSQL endpoint (host:port) for the LiteLLM database." }
     "/ai/litellm/litellm-postgresql-secret/password"                                     = { length = 48, note = "PostgreSQL password for the LiteLLM database user." }
-    "/ai/litellm/litellm-postgresql-secret/username"                                     = { length = 48, note = "PostgreSQL username for the LiteLLM database." }
-    "/ai/openclaw/openclaw-secret/ANTHROPIC_API_KEY"                                     = { length = 48, note = "Anthropic API key used by OpenClaw." }
     "/ai/openclaw/openclaw-secret/OPENCLAW_GATEWAY_TOKEN"                                = { length = 48, note = "OpenClaw gateway auth token for clients connecting to the gateway." }
     "/cicd/argo-workflows/argo-workflows-auth-secret/database-password"                  = { length = 48, note = "Argo Workflows database password (workflow archive / persistence)." }
     "/computation/airflow/airflow-auth-secret/airflow-fernet-key"                        = { length = 48, note = "Airflow Fernet key used to encrypt connections and variables in the metadata DB." }
@@ -84,40 +78,75 @@ inputs = {
     "/databases/mysql/mysql-auth-secret/mysql-root-password"                             = { length = 48, note = "MySQL root user password." }
     "/databases/opensearch/opensearch-admin-secret/init-password"                        = { length = 48, note = "OpenSearch initial admin password." }
     "/databases/postgresql/pgbouncer-auth-secret/authPassword"                           = { length = 48, note = "PgBouncer auth_user password (used for auth_query lookups)." }
-    "/databases/postgresql/pgbouncer-auth-secret/authUsername"                           = { length = 48, note = "PgBouncer auth_user username." }
     "/databases/postgresql/postgresql-auth-secret/password"                              = { length = 48, note = "PostgreSQL custom application user password." }
     "/databases/postgresql/postgresql-auth-secret/postgres-password"                     = { length = 48, note = "PostgreSQL superuser (postgres) password." }
     "/databases/postgresql/postgresql-auth-secret/replication-password"                  = { length = 48, note = "PostgreSQL replication user password." }
     "/databases/postgresql/postgresql-initdb-credential/POSTGRESQL_INITSCRIPTS_PASSWORD" = { length = 48, note = "Password used by PostgreSQL initdb scripts to connect." }
-    "/databases/postgresql/postgresql-initdb-credential/POSTGRESQL_INITSCRIPTS_USERNAME" = { length = 48, note = "Username used by PostgreSQL initdb scripts to connect." }
-    "/databases/postgresql/postgresql-initdb-secret/init.sql"                            = { length = 48, note = "SQL init script run on first PostgreSQL start (creates databases/users)." }
     "/databases/redis/redis-password-secret/redis-password"                              = { length = 48, note = "Redis auth password." }
     "/monitoring/grafana/grafana-oncall-cipher-secret/mirageSecretKey"                   = { length = 48, note = "Grafana OnCall Mirage secret key (encrypts sensitive DB fields)." }
     "/monitoring/grafana/grafana-oncall-cipher-secret/secretKey"                         = { length = 48, note = "Grafana OnCall Django secret key." }
     "/monitoring/observability/grafana-auth-secret/admin-password"                       = { length = 48, note = "Grafana admin password." }
-    "/monitoring/observability/grafana-auth-secret/admin-user"                           = { length = 48, note = "Grafana admin username." }
     "/operators/cnpg/cnpg-superuser-secret/password"                                     = { length = 48, note = "CloudNativePG cluster superuser password." }
-    "/operators/cnpg/cnpg-superuser-secret/username"                                     = { length = 48, note = "CloudNativePG cluster superuser username." }
-    "/others/arc/arc-github-secret/github-token"                                         = { length = 48, note = "GitHub token used by Actions Runner Controller to register self-hosted runners." }
     "/others/code-server/code-server-secret/code-server-password"                        = { length = 48, note = "code-server web IDE login password." }
-    "/others/code-server/code-server-ssh/code-server-sshkey"                             = { length = 48, note = "SSH private key mounted into code-server (e.g. for Git access)." }
-    "/others/code-server/code-server-ssh/code-server-sshkey-pub"                         = { length = 48, note = "SSH public key matching code-server-sshkey." }
     "/security/keycloak/keycloak-auth-secret/keycloak-password"                          = { length = 48, note = "Keycloak admin user password." }
     "/security/keycloak/keycloak-pg-secret/keycloak-pg-password"                         = { length = 48, note = "PostgreSQL password for the Keycloak database." }
     "/storage/minio/minio-auth-secret/root-password"                                     = { length = 48, note = "MinIO root user password." }
-    "/storage/minio/minio-auth-secret/root-user"                                         = { length = 48, note = "MinIO root username." }
     "/warehouse/keycloak/clickhouse-auth-secret/clickhouse-password"                     = { length = 48, note = "ClickHouse default user password." }
     "core/argo-cd/argocd-git-repo-secret/password"                                       = { length = 48, note = "Password/token Argo CD uses to access the Git repository." }
-    "core/argo-cd/argocd-git-repo-secret/username"                                       = { length = 48, note = "Username Argo CD uses to access the Git repository." }
-    "core/cloudflared/cloudflare-secret/account-id"                                      = { length = 48, note = "Cloudflare account ID for the cloudflared tunnel." }
-    "core/cloudflared/cloudflare-secret/tunnel-id"                                       = { length = 48, note = "Cloudflare tunnel ID used by cloudflared." }
     "core/cloudflared/cloudflare-secret/tunnel-secret"                                   = { length = 48, note = "Cloudflare tunnel secret used by cloudflared credentials." }
-    "others/headlamp/oidc-secret/client-id"                                              = { length = 48, note = "OIDC client ID for Headlamp login." }
-    "others/headlamp/oidc-secret/client-secret"                                          = { length = 48, note = "OIDC client secret for Headlamp login." }
-    "others/headlamp/oidc-secret/issuer-url"                                             = { length = 48, note = "OIDC issuer URL for Headlamp login." }
-    "others/headlamp/oidc-secret/scopes"                                                 = { length = 48, note = "OIDC scopes requested by Headlamp." }
-    "storage/seaweedfs/seaweedfs-s3"                                                     = { length = 48, note = "SeaweedFS S3 gateway credentials." }
     "regcred"                                                                            = { length = 48, note = "Container registry pull credentials (imagePullSecret)." }
+  }
+
+  # Values that already exist elsewhere (API keys, usernames, endpoints, keys). Each is
+  # created with the placeholder "TBD"; enter the real value in Bitwarden afterwards.
+  # Terraform ignores value changes on these, so it never overwrites what you entered.
+  placeholder_secrets = {
+    # Gemini API key from Google AI Studio (aistudio.google.com -> Get API key).
+    "/ai/litellm/litellm-credentials-secret/GEMINI_API_KEY" = { note = "Google Gemini API key used by LiteLLM as an upstream provider." }
+    # DeepSeek API key from platform.deepseek.com -> API keys (sk-...).
+    "/ai/litellm/litellm-masterkey-secret/DEEPSEEK_API_KEY" = { note = "DeepSeek API key used by LiteLLM as an upstream provider." }
+    # OpenRouter API key from openrouter.ai -> Keys (sk-or-...).
+    "/ai/litellm/litellm-masterkey-secret/OPENROUTER_API_KEY" = { note = "OpenRouter API key used by LiteLLM as an upstream provider." }
+    # host:port of the PostgreSQL server LiteLLM connects to, e.g. the in-cluster service DNS name and 5432.
+    "/ai/litellm/litellm-postgresql-secret/endpoint" = { note = "PostgreSQL endpoint (host:port) for the LiteLLM database." }
+    # Name of the database role created for LiteLLM (must match the role in the PostgreSQL init script).
+    "/ai/litellm/litellm-postgresql-secret/username" = { note = "PostgreSQL username for the LiteLLM database." }
+    # Anthropic API key from console.anthropic.com -> API keys (sk-ant-...).
+    "/ai/openclaw/openclaw-secret/ANTHROPIC_API_KEY" = { note = "Anthropic API key used by OpenClaw." }
+    # Role name PgBouncer uses for auth_query lookups (must exist in PostgreSQL with matching authPassword).
+    "/databases/postgresql/pgbouncer-auth-secret/authUsername" = { note = "PgBouncer auth_user username." }
+    # Role name the initdb scripts connect as, usually the superuser (postgres).
+    "/databases/postgresql/postgresql-initdb-credential/POSTGRESQL_INITSCRIPTS_USERNAME" = { note = "Username used by PostgreSQL initdb scripts to connect." }
+    # Full SQL script (CREATE ROLE / CREATE DATABASE per app); usernames and passwords must match the app secrets above.
+    "/databases/postgresql/postgresql-initdb-secret/init.sql" = { note = "SQL init script run on first PostgreSQL start (creates databases/users)." }
+    # Grafana admin login name, e.g. admin.
+    "/monitoring/observability/grafana-auth-secret/admin-user" = { note = "Grafana admin username." }
+    # CloudNativePG superuser role name, usually postgres.
+    "/operators/cnpg/cnpg-superuser-secret/username" = { note = "CloudNativePG cluster superuser username." }
+    # GitHub PAT (classic: repo + admin:org scopes, or fine-grained with self-hosted runner admin) for the runner's repo/org.
+    "/others/arc/arc-github-secret/github-token" = { note = "GitHub token used by Actions Runner Controller to register self-hosted runners." }
+    # OpenSSH private key (full PEM incl. BEGIN/END lines), e.g. from `ssh-keygen -t ed25519`; add the public key to GitHub.
+    "/others/code-server/code-server-ssh/code-server-sshkey" = { note = "SSH private key mounted into code-server (e.g. for Git access)." }
+    # Matching public key (contents of the .pub file) for code-server-sshkey.
+    "/others/code-server/code-server-ssh/code-server-sshkey-pub" = { note = "SSH public key matching code-server-sshkey." }
+    # MinIO root (admin) access key / username, at least 3 characters.
+    "/storage/minio/minio-auth-secret/root-user" = { note = "MinIO root username." }
+    # Git username for the repo Argo CD syncs from (for GitHub with a PAT, your GitHub username).
+    "core/argo-cd/argocd-git-repo-secret/username" = { note = "Username Argo CD uses to access the Git repository." }
+    # Cloudflare account ID, shown in the Cloudflare dashboard (Account home -> right sidebar).
+    "core/cloudflared/cloudflare-secret/account-id" = { note = "Cloudflare account ID for the cloudflared tunnel." }
+    # UUID of the Cloudflare tunnel (Zero Trust -> Networks -> Tunnels), or the `id` output of cloudflare/tunnel.
+    "core/cloudflared/cloudflare-secret/tunnel-id" = { note = "Cloudflare tunnel ID used by cloudflared." }
+    # Client ID of the Headlamp client registered in the OIDC provider (e.g. Keycloak realm -> Clients).
+    "others/headlamp/oidc-secret/client-id" = { note = "OIDC client ID for Headlamp login." }
+    # Client secret of that OIDC client (Keycloak: Clients -> headlamp -> Credentials).
+    "others/headlamp/oidc-secret/client-secret" = { note = "OIDC client secret for Headlamp login." }
+    # Issuer URL of the OIDC provider, e.g. https://<keycloak-host>/realms/<realm>.
+    "others/headlamp/oidc-secret/issuer-url" = { note = "OIDC issuer URL for Headlamp login." }
+    # Space- or comma-separated scopes Headlamp requests, e.g. "openid profile email groups".
+    "others/headlamp/oidc-secret/scopes" = { note = "OIDC scopes requested by Headlamp." }
+    # S3 access/secret key config for the SeaweedFS S3 gateway (identities JSON as SeaweedFS's s3.json expects).
+    "storage/seaweedfs/seaweedfs-s3" = { note = "SeaweedFS S3 gateway credentials." }
   }
 
   # Existing secrets created by hand, exposed to other units as `read_secret_values`.

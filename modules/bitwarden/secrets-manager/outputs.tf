@@ -8,6 +8,7 @@ output "secret_ids" {
   value = merge(
     { for k, s in bitwarden-secrets_secret.static : k => s.id },
     { for k, s in bitwarden-secrets_secret.generated : k => s.id },
+    { for k, s in bitwarden-secrets_secret.placeholder : k => s.id },
   )
 }
 
