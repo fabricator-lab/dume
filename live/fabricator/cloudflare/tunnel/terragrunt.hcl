@@ -17,7 +17,7 @@ locals {
 inputs = {
   account_id = local.env.cloudflare_account_id
   zone_id    = local.env.cloudflare_zone_id
-  name       = local.env.environment
+  name       = "${local.env.environment}-tunnel"
 
   ingress = {
     # "grafana.example.com" = { service = "http://grafana.monitoring.svc.cluster.local:3000" }
