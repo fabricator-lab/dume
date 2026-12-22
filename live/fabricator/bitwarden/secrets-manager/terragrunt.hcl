@@ -30,8 +30,9 @@ dependency "tunnel" {
   config_path = "../../cloudflare/tunnel"
 
   mock_outputs = {
-    id    = "00000000-0000-0000-0000-000000000000"
-    token = "mock-token"
+    id            = "00000000-0000-0000-0000-000000000000"
+    token         = "mock-token"
+    tunnel_secret = "bW9jay10dW5uZWwtc2VjcmV0"
   }
   mock_outputs_allowed_terraform_commands = ["init", "validate", "plan"]
   # The tunnel's state can exist without every output (e.g. `token` added after its
@@ -50,11 +51,25 @@ inputs = {
   # Pause after each secret is created, to stay under Bitwarden's rate limit.
   create_delay_seconds = 3
 
-  # Consumed by cloudflared on fabricator: `cloudflared tunnel run --token <value>`.
+  # Values owned by other units or env.hcl, copied here so cloudflared can read them.
   secrets = {
+    # Consumed by cloudflared on fabricator: `cloudflared tunnel run --token <value>`.
     "cloudflare-tunnel-token-${local.env.environment}" = {
       value = dependency.tunnel.outputs.token
       note  = "Managed by Terragrunt (dume). cloudflared connector token."
+    }
+    # cloudflared credentials (AccountTag / TunnelID / TunnelSecret) for the same tunnel.
+    "core/cloudflared/cloudflare-secret/account-id" = {
+      value = local.env.cloudflare_account_id
+      note  = "Managed by Terragrunt (dume), from env.hcl. Cloudflare account ID for the cloudflared tunnel."
+    }
+    "core/cloudflared/cloudflare-secret/tunnel-id" = {
+      value = dependency.tunnel.outputs.id
+      note  = "Managed by Terragrunt (dume), from cloudflare/tunnel. Cloudflare tunnel ID used by cloudflared."
+    }
+    "core/cloudflared/cloudflare-secret/tunnel-secret" = {
+      value = dependency.tunnel.outputs.tunnel_secret
+      note  = "Managed by Terragrunt (dume), from cloudflare/tunnel. Cloudflare tunnel secret used by cloudflared credentials."
     }
   }
 
@@ -93,7 +108,6 @@ inputs = {
     "/storage/minio/minio-auth-secret/root-password"                                     = { length = 48, note = "MinIO root user password." }
     "/warehouse/keycloak/clickhouse-auth-secret/clickhouse-password"                     = { length = 48, note = "ClickHouse default user password." }
     "core/argo-cd/argocd-git-repo-secret/password"                                       = { length = 48, note = "Password/token Argo CD uses to access the Git repository." }
-    "core/cloudflared/cloudflare-secret/tunnel-secret"                                   = { length = 48, note = "Cloudflare tunnel secret used by cloudflared credentials." }
     "regcred"                                                                            = { length = 48, note = "Container registry pull credentials (imagePullSecret)." }
   }
 
@@ -133,10 +147,6 @@ inputs = {
     "/storage/minio/minio-auth-secret/root-user" = { note = "MinIO root username." }
     # Git username for the repo Argo CD syncs from (for GitHub with a PAT, your GitHub username).
     "core/argo-cd/argocd-git-repo-secret/username" = { note = "Username Argo CD uses to access the Git repository." }
-    # Cloudflare account ID, shown in the Cloudflare dashboard (Account home -> right sidebar).
-    "core/cloudflared/cloudflare-secret/account-id" = { note = "Cloudflare account ID for the cloudflared tunnel." }
-    # UUID of the Cloudflare tunnel (Zero Trust -> Networks -> Tunnels), or the `id` output of cloudflare/tunnel.
-    "core/cloudflared/cloudflare-secret/tunnel-id" = { note = "Cloudflare tunnel ID used by cloudflared." }
     # Client ID of the Headlamp client registered in the OIDC provider (e.g. Keycloak realm -> Clients).
     "others/headlamp/oidc-secret/client-id" = { note = "OIDC client ID for Headlamp login." }
     # Client secret of that OIDC client (Keycloak: Clients -> headlamp -> Credentials).

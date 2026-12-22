@@ -18,3 +18,9 @@ output "token" {
   value       = data.cloudflare_zero_trust_tunnel_cloudflared_token.this.token
   sensitive   = true
 }
+
+output "tunnel_secret" {
+  description = "Base64 tunnel secret, for a cloudflared credentials file (TunnelSecret)."
+  value       = random_bytes.tunnel_secret.base64
+  sensitive   = true
+}
