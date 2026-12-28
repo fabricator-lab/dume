@@ -7,9 +7,16 @@ resource "bitwarden-secrets_secret" "static" {
   note       = var.secrets[each.key].note
 
   # Bitwarden rate-limits the API (429). With -parallelism=1 this pause runs before the
-  # next secret is created. Provisioners run on create only, not on update or plan.
+  # next secret is created. It does not run on update or plan.
   provisioner "local-exec" {
     command = "sleep ${var.create_delay_seconds}"
+  }
+
+  # Same pause before each delete. Destroy provisioners cannot read variables, so the
+  # delay is fixed here.
+  provisioner "local-exec" {
+    when    = destroy
+    command = "sleep 3"
   }
 }
 
@@ -25,9 +32,16 @@ resource "bitwarden-secrets_secret" "generated" {
   avoid_ambiguous = each.value.avoid_ambiguous
 
   # Bitwarden rate-limits the API (429). With -parallelism=1 this pause runs before the
-  # next secret is created. Provisioners run on create only, not on update or plan.
+  # next secret is created. It does not run on update or plan.
   provisioner "local-exec" {
     command = "sleep ${var.create_delay_seconds}"
+  }
+
+  # Same pause before each delete. Destroy provisioners cannot read variables, so the
+  # delay is fixed here.
+  provisioner "local-exec" {
+    when    = destroy
+    command = "sleep 3"
   }
 }
 
@@ -46,8 +60,15 @@ resource "bitwarden-secrets_secret" "placeholder" {
   }
 
   # Bitwarden rate-limits the API (429). With -parallelism=1 this pause runs before the
-  # next secret is created. Provisioners run on create only, not on update or plan.
+  # next secret is created. It does not run on update or plan.
   provisioner "local-exec" {
     command = "sleep ${var.create_delay_seconds}"
+  }
+
+  # Same pause before each delete. Destroy provisioners cannot read variables, so the
+  # delay is fixed here.
+  provisioner "local-exec" {
+    when    = destroy
+    command = "sleep 3"
   }
 }
