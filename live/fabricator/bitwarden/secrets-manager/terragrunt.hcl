@@ -156,7 +156,7 @@ inputs = {
     # Space- or comma-separated scopes Headlamp requests, e.g. "openid profile email groups".
     "others/headlamp/oidc-secret/scopes" = { note = "OIDC scopes requested by Headlamp." }
     # S3 access/secret key config for the SeaweedFS S3 gateway (identities JSON as SeaweedFS's s3.json expects).
-    "storage/seaweedfs/seaweedfs-s3" = { note = "SeaweedFS S3 gateway credentials." }
+    "storage/seaweedfs/seaweedfs-s3/seaweedfs_s3_config" = { note = "SeaweedFS S3 gateway credentials." }
   }
 
   # Existing secrets created by hand, exposed to other units as `read_secret_values`.
