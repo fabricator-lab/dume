@@ -91,7 +91,7 @@ inputs = {
     "/databases/mysql/mysql-auth-secret/mysql-password"                                  = { length = 48, note = "MySQL application user password." }
     "/databases/mysql/mysql-auth-secret/mysql-replication-password"                      = { length = 48, note = "MySQL replication user password." }
     "/databases/mysql/mysql-auth-secret/mysql-root-password"                             = { length = 48, note = "MySQL root user password." }
-    "/databases/opensearch/opensearch-admin-secret/init-password"                        = { length = 48, note = "OpenSearch initial admin password." }
+    "/databases/opensearch/opensearch-admin-secret/OPENSEARCH_INITIAL_ADMIN_PASSWORD"    = { length = 48, note = "OpenSearch initial admin password." }
     "/databases/postgresql/pgbouncer-auth-secret/authPassword"                           = { length = 48, note = "PgBouncer auth_user password (used for auth_query lookups)." }
     "/databases/postgresql/postgresql-auth-secret/password"                              = { length = 48, note = "PostgreSQL custom application user password." }
     "/databases/postgresql/postgresql-auth-secret/postgres-password"                     = { length = 48, note = "PostgreSQL superuser (postgres) password." }
