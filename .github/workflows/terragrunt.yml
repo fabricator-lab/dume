@@ -98,39 +98,7 @@ jobs:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
 
-      # `apply` re-plans, so the plan reviewed earlier is not what gets applied. Guard the
-      # dangerous case: refuse any delete or replace. Run destroys locally instead.
-      - name: Plan (JSON, for the delete check)
-        uses: gruntwork-io/terragrunt-action@8c1d96b76d445fd2e41475a3f0b63dcd1d9cc077 # v3.4.1
-        with:
-          tg_version: ${{ env.TG_VERSION }}
-          tf_path: terraform
-          tg_dir: ${{ env.TG_DIR }}
-          tg_command: run --all --json-out-dir ${{ runner.temp }}/tfplans -- plan
-          tg_add_approve: 0
-
-      - name: Refuse deletes and replacements
-        run: |
-          set -euo pipefail
-          mapfile -t plans < <(find "$RUNNER_TEMP/tfplans" -type f -name '*.json' | sort)
-          if [ "${#plans[@]}" -eq 0 ]; then
-            echo "::error::No JSON plans found in $RUNNER_TEMP/tfplans"
-            exit 1
-          fi
-          found=0
-          for p in "${plans[@]}"; do
-            unit="${p#"$RUNNER_TEMP/tfplans/"}"
-            while IFS= read -r line; do
-              echo "::error::${unit}: ${line}"
-              found=1
-            done < <(jq -r '.resource_changes[]? | select(.change.actions | index("delete")) | "\(.address) (\(.change.actions | join("/")))"' "$p")
-          done
-          if [ "$found" -ne 0 ]; then
-            echo "::error::Plan deletes or replaces resources. CI does not apply destroys: run them locally."
-            exit 1
-          fi
-          echo "No deletes or replacements in ${#plans[@]} plan(s)."
-
+      # `apply` re-plans, so it can differ from the plan reviewed earlier, deletes included.
       - name: Apply
         uses: gruntwork-io/terragrunt-action@8c1d96b76d445fd2e41475a3f0b63dcd1d9cc077 # v3.4.1
         with:

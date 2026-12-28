@@ -102,11 +102,11 @@ inputs = {
     "/monitoring/grafana/grafana-oncall-cipher-secret/secretKey"                         = { length = 48, note = "Grafana OnCall Django secret key." }
     "/monitoring/observability/grafana-auth-secret/admin-password"                       = { length = 48, note = "Grafana admin password." }
     "/operators/cnpg/cnpg-superuser-secret/password"                                     = { length = 48, note = "CloudNativePG cluster superuser password." }
-    "/others/code-server/code-server-secret/code-server-password"                        = { length = 48, note = "code-server web IDE login password." }
+    "/others/code-server/code-server-secret/password"                                    = { length = 48, note = "code-server web IDE login password." }
     "/security/keycloak/keycloak-auth-secret/keycloak-password"                          = { length = 48, note = "Keycloak admin user password." }
     "/security/keycloak/keycloak-pg-secret/keycloak-pg-password"                         = { length = 48, note = "PostgreSQL password for the Keycloak database." }
     "/storage/minio/minio-auth-secret/root-password"                                     = { length = 48, note = "MinIO root user password." }
-    "/warehouse/keycloak/clickhouse-auth-secret/clickhouse-password"                     = { length = 48, note = "ClickHouse default user password." }
+    "/warehouse/clickhouse/clickhouse-auth-secret/clickhouse-password"                   = { length = 48, note = "ClickHouse default user password." }
     "core/argo-cd/argocd-git-repo-secret/password"                                       = { length = 48, note = "Password/token Argo CD uses to access the Git repository." }
     "regcred"                                                                            = { length = 48, note = "Container registry pull credentials (imagePullSecret)." }
   }
@@ -140,21 +140,21 @@ inputs = {
     # GitHub PAT (classic: repo + admin:org scopes, or fine-grained with self-hosted runner admin) for the runner's repo/org.
     "/others/arc/arc-github-secret/github-token" = { note = "GitHub token used by Actions Runner Controller to register self-hosted runners." }
     # OpenSSH private key (full PEM incl. BEGIN/END lines), e.g. from `ssh-keygen -t ed25519`; add the public key to GitHub.
-    "/others/code-server/code-server-ssh/code-server-sshkey" = { note = "SSH private key mounted into code-server (e.g. for Git access)." }
+    "/others/code-server/code-server-ssh/id_ed25519" = { note = "SSH private key mounted into code-server (e.g. for Git access)." }
     # Matching public key (contents of the .pub file) for code-server-sshkey.
-    "/others/code-server/code-server-ssh/code-server-sshkey-pub" = { note = "SSH public key matching code-server-sshkey." }
+    "/others/code-server/code-server-ssh/id_ed25519.pub" = { note = "SSH public key matching code-server-sshkey." }
     # MinIO root (admin) access key / username, at least 3 characters.
     "/storage/minio/minio-auth-secret/root-user" = { note = "MinIO root username." }
     # Git username for the repo Argo CD syncs from (for GitHub with a PAT, your GitHub username).
     "core/argo-cd/argocd-git-repo-secret/username" = { note = "Username Argo CD uses to access the Git repository." }
     # Client ID of the Headlamp client registered in the OIDC provider (e.g. Keycloak realm -> Clients).
-    "others/headlamp/oidc-secret/client-id" = { note = "OIDC client ID for Headlamp login." }
+    "others/headlamp/oidc-secret/OIDC_CLIENT_ID" = { note = "OIDC client ID for Headlamp login." }
     # Client secret of that OIDC client (Keycloak: Clients -> headlamp -> Credentials).
-    "others/headlamp/oidc-secret/client-secret" = { note = "OIDC client secret for Headlamp login." }
+    "others/headlamp/oidc-secret/OIDC_CLIENT_SECRET" = { note = "OIDC client secret for Headlamp login." }
     # Issuer URL of the OIDC provider, e.g. https://<keycloak-host>/realms/<realm>.
-    "others/headlamp/oidc-secret/issuer-url" = { note = "OIDC issuer URL for Headlamp login." }
+    "others/headlamp/oidc-secret/OIDC_ISSUER_URL" = { note = "OIDC issuer URL for Headlamp login." }
     # Space- or comma-separated scopes Headlamp requests, e.g. "openid profile email groups".
-    "others/headlamp/oidc-secret/scopes" = { note = "OIDC scopes requested by Headlamp." }
+    "others/headlamp/oidc-secret/OIDC_SCOPES" = { note = "OIDC scopes requested by Headlamp." }
     # S3 access/secret key config for the SeaweedFS S3 gateway (identities JSON as SeaweedFS's s3.json expects).
     "storage/seaweedfs/seaweedfs-s3/seaweedfs_s3_config" = { note = "SeaweedFS S3 gateway credentials." }
   }
